@@ -1,0 +1,198 @@
+<!-- ═══════════════ LIVE MONITORING PAGE ═══════════════ -->
+<style>
+  #monitor-bars { display:flex; align-items:flex-end; gap:2px; height:100%; }
+  #hids-console { scrollbar-width:none; }
+  #hids-console::-webkit-scrollbar { display:none; }
+</style>
+
+<div class="flex flex-col gap-6" style="height:calc(100vh - 9rem)">
+
+  <!-- Page Label -->
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">Live Monitoring</h1>
+      <p class="text-slate-400 text-sm font-medium mt-0.5">Neural Stream · Anomaly Probability · System Log</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background:rgba(202,253,0,0.15)">
+        <span class="relative flex w-2 h-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style="background:#cafd00"></span>
+          <span class="relative inline-flex rounded-full w-2 h-2" style="background:#cafd00"></span>
+        </span>
+        <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#4e6300">Live Monitor</span>
+      </div>
+      <div class="flex flex-col items-end">
+        <span class="text-[10px] text-slate-400 uppercase font-bold tracking-widest">Active Nodes</span>
+        <span class="text-lg font-black" style="font-family:'Plus Jakarta Sans'">1,248</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Grid -->
+  <div class="flex-1 grid grid-cols-12 gap-6 overflow-hidden min-h-0">
+
+    <!-- Left Column: Chart + Console (8-col) -->
+    <div class="col-span-12 lg:col-span-8 flex flex-col gap-6 overflow-hidden min-h-0">
+
+      <!-- Anomaly Score Chart -->
+      <section class="bg-white rounded-2xl p-8 relative overflow-hidden flex flex-col" style="flex:1;min-height:0">
+        <div class="flex justify-between items-start mb-5 flex-shrink-0">
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider" style="color:#4e6300;font-family:'Plus Jakarta Sans'">Neural Stream</span>
+            <h2 class="text-2xl font-black tracking-tight mt-0.5" style="font-family:'Plus Jakarta Sans'">Anomaly Probability Score</h2>
+          </div>
+          <button onclick="navigate('activity')" 
+            class="flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold hover:opacity-90 transition-all"
+            style="background:#000;color:#fff">
+            <span class="material-symbols-outlined fill text-base">bolt</span>New Prediction
+          </button>
+        </div>
+
+        <!-- Chart area -->
+        <div class="flex-1 relative min-h-0" style="min-height:120px">
+          <!-- Threshold line -->
+          <div class="absolute left-0 right-0 border-t-2 border-dashed z-10 flex justify-end px-4" style="top:25%;border-color:rgba(176,37,0,0.4)">
+            <span class="text-[9px] font-bold uppercase px-2 -mt-1 bg-white" style="color:#b02500">Critical (0.75)</span>
+          </div>
+          <!-- Bars -->
+          <div id="monitor-bars" class="absolute inset-0">
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:40%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:45%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:38%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:52%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:48%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:60%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:55%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:42%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:35%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:44%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:#cafd00;height:85%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:#cafd00;height:75%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:40%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:30%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:25%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:38%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:44%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:50%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:47%"></div>
+            <div class="bar flex-1 rounded-t-sm" style="background:rgba(202,253,0,0.25);height:35%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HIDS Console -->
+      <section class="rounded-2xl p-6 flex flex-col overflow-hidden flex-shrink-0" style="background:#2c2f30;height:200px">
+        <div class="flex items-center justify-between mb-4 flex-shrink-0">
+          <div class="flex items-center gap-3">
+            <div class="flex gap-1.5">
+              <div class="w-2.5 h-2.5 rounded-full" style="background:rgba(176,37,0,0.5)"></div>
+              <div class="w-2.5 h-2.5 rounded-full" style="background:rgba(202,253,0,0.5)"></div>
+              <div class="w-2.5 h-2.5 rounded-full" style="background:rgba(117,119,120,0.5)"></div>
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40" style="font-family:'Plus Jakarta Sans'">HIDS_LOG_V1.0</span>
+          </div>
+          <div class="text-[10px] font-mono" style="color:rgba(202,253,0,0.6)">STATUS: SECURE_POLLING</div>
+        </div>
+        <div id="hids-console" class="flex-1 font-mono text-xs space-y-1.5 text-white/60 overflow-y-auto leading-relaxed">
+          <p><span style="color:rgba(202,253,0,0.4)">[14:22:01]</span> <span class="font-bold" style="color:#cafd00">INFO:</span> Initializing DL-model sync sequence... DONE.</p>
+          <p><span style="color:rgba(202,253,0,0.4)">[14:22:05]</span> <span class="font-bold" style="color:#cafd00">INFO:</span> Node HL7-882 Heartbeat established. Latency 14ms.</p>
+          <p><span style="color:rgba(202,253,0,0.4)">[14:22:12]</span> <span class="font-bold" style="color:#cafd00">INFO:</span> Scanning packet clusters on subnet 192.168.10.*</p>
+          <p><span style="color:rgba(202,253,0,0.4)">[14:23:44]</span> <span class="font-bold text-red-400">WARN:</span> Unexpected API request overhead detected on Port 443.</p>
+          <p><span style="color:rgba(202,253,0,0.4)">[14:24:00]</span> <span class="font-bold" style="color:#cafd00">INFO:</span> Auto-scaling isolation protocols... STANDBY.</p>
+          <p style="color:rgba(202,253,0,0.3)">[14:24:05] # root@hids:~$ tail -f /var/log/syslog/system_traffic</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Right Column: Predictions Feed (4-col) -->
+    <div class="col-span-12 lg:col-span-4 flex flex-col overflow-hidden min-h-0">
+      <div class="rounded-2xl p-6 flex flex-col h-full" style="background:#e6e8ea">
+        <div class="flex justify-between items-center mb-6 flex-shrink-0">
+          <h3 class="text-xl font-black" style="font-family:'Plus Jakarta Sans'">Predictions</h3>
+          <span class="bg-white px-3 py-1 rounded-full text-[10px] font-bold text-slate-500">RECENT 20</span>
+        </div>
+        <div id="prediction-list" class="space-y-3 overflow-y-auto flex-1 min-h-0 pr-1" style="scrollbar-width:none">
+          <!-- Benign -->
+          <div class="bg-white p-5 rounded-xl border-l-4 hover:scale-[1.02] transition-transform duration-300" style="border-color:#4e6300">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider" style="color:#4e6300">Benign Traffic</span>
+              <span class="text-xs font-mono font-bold">99.4%</span>
+            </div>
+            <p class="text-sm font-semibold mb-1">Inbound Patient Record Sync</p>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>ID: TX-99201</span><span>2 mins ago</span>
+            </div>
+          </div>
+          <!-- Threat -->
+          <div class="bg-white p-5 rounded-xl border-l-4 hover:scale-[1.02] transition-transform duration-300" style="border-color:#b02500">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-red-600">Potential Threat</span>
+              <span class="text-xs font-mono font-bold text-red-600">82.1%</span>
+            </div>
+            <p class="text-sm font-semibold mb-1">Brute Force Attempt: SSH</p>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>ID: TX-99204</span><span>5 mins ago</span>
+            </div>
+          </div>
+          <!-- Benign 3 -->
+          <div class="bg-white p-5 rounded-xl border-l-4 hover:scale-[1.02] transition-transform duration-300" style="border-color:#4e6300">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider" style="color:#4e6300">Benign Traffic</span>
+              <span class="text-xs font-mono font-bold">97.8%</span>
+            </div>
+            <p class="text-sm font-semibold mb-1">DICOM Image Retrieval</p>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>ID: TX-99208</span><span>12 mins ago</span>
+            </div>
+          </div>
+          <!-- Benign 4 -->
+          <div class="bg-white p-5 rounded-xl border-l-4 hover:scale-[1.02] transition-transform duration-300" style="border-color:#4e6300">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider" style="color:#4e6300">Benign Traffic</span>
+              <span class="text-xs font-mono font-bold">91.2%</span>
+            </div>
+            <p class="text-sm font-semibold mb-1">Telemetry Data Push</p>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>ID: TX-99211</span><span>18 mins ago</span>
+            </div>
+          </div>
+          <!-- Benign 5 -->
+          <div class="bg-white p-5 rounded-xl border-l-4 hover:scale-[1.02] transition-transform duration-300" style="border-color:#4e6300">
+            <div class="flex justify-between items-start mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider" style="color:#4e6300">Benign Traffic</span>
+              <span class="text-xs font-mono font-bold">94.5%</span>
+            </div>
+            <p class="text-sm font-semibold mb-1">Cloud Update Verification</p>
+            <div class="flex justify-between text-[11px] text-slate-400 font-medium">
+              <span>ID: TX-99215</span><span>24 mins ago</span>
+            </div>
+          </div>
+        </div>
+        <button onclick="navigate('activity')"
+          class="mt-5 w-full py-4 rounded-full font-bold text-sm tracking-tight hover:brightness-95 transition-all flex-shrink-0"
+          style="background:#cafd00;color:#3a4a00;font-family:'Plus Jakarta Sans'">
+          Full Analytics Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Status Bar -->
+  <footer class="h-12 flex items-center justify-between px-8 rounded-full flex-shrink-0" style="background:#eff1f2">
+    <div class="flex gap-8 items-center">
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:#4e6300"></span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Core Engine: Optimal</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:#4e6300"></span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Latency: 0.2ms</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:#4e6300"></span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Model: v4.2.1-Stable</span>
+      </div>
+    </div>
+    <span class="text-[10px] font-mono text-slate-400 uppercase">© 2026 DL-HIDS Framework</span>
+  </footer>
+</div>

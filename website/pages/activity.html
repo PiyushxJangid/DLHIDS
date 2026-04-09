@@ -1,0 +1,440 @@
+<!-- ═══════════════ ACTIVITY INPUT PAGE ═══════════════ -->
+<style>
+  .active-toggle { background:#cafd00 !important; color:#3a4a00 !important; }
+  .section-tag { width:4px; height:1.5rem; background:#cafd00; border-radius:9999px; display:inline-block; }
+</style>
+
+<div class="grid grid-cols-12 gap-8">
+
+  <!-- Hero Title -->
+  <div class="col-span-12">
+    <div class="flex items-baseline gap-4">
+      <h1 class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">Activity Analysis</h1>
+      <span class="text-xs font-mono uppercase tracking-widest" style="color:#4e6300">Node: CLI-8942-X</span>
+    </div>
+    <p class="text-slate-500 mt-1 font-body">Simulate network packets and host operations to determine threat levels using neural prediction.</p>
+  </div>
+
+  <!-- Left: Input Forms (8-col) -->
+  <div class="col-span-12 lg:col-span-8 space-y-8">
+
+    <!-- Form wrapper -->
+    <form id="predict-form" onsubmit="return false;">
+
+      <!-- ── Quick Simulators ── -->
+      <section class="glass-card rounded-2xl p-6 mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border border-lime-500/30 bg-lime-50/10">
+        <div>
+          <h2 class="text-sm font-bold flex items-center gap-2" style="font-family:'Plus Jakarta Sans'"><span class="w-2 h-2 rounded-full bg-lime-500 animate-pulse"></span> Ready-to-use Scenarios</h2>
+          <p class="text-xs text-slate-500">Auto-fill values for rapid SOC presentation.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="px-4 py-2 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold transition-all" onclick="window.autofill('normal')">Normal</button>
+          <button type="button" class="px-4 py-2 bg-lime-50 hover:bg-lime-100 border border-lime-200 rounded-lg text-xs font-bold transition-all" onclick="window.autofill('low')">Low Anomaly</button>
+          <button type="button" class="px-4 py-2 bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800 rounded-lg text-xs font-bold transition-all" onclick="window.autofill('medium')">Med Anomaly</button>
+          <button type="button" class="px-4 py-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-800 rounded-lg text-xs font-bold transition-all" onclick="window.autofill('high')">High Anomaly</button>
+        </div>
+      </section>
+
+      <!-- ── Network Simulation ── -->
+      <section class="glass-card rounded-2xl p-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="section-tag"></span>
+          <h2 class="text-lg font-bold" style="font-family:'Plus Jakarta Sans'">Network Simulation</h2>
+          <span class="ml-auto px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 border border-slate-100">NET_SIM_V2</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- protocol_type -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">protocol_type</label>
+            <select id="f_protocol" class="input-pill">
+              <option>tcp</option><option>udp</option><option>icmp</option>
+            </select>
+          </div>
+          <!-- service -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">service</label>
+            <select id="f_service" class="input-pill">
+              <option>http</option><option>ftp</option><option>smtp</option><option>ssh</option><option>domain_u</option>
+            </select>
+          </div>
+          <!-- flag -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">flag</label>
+            <select id="f_flag" class="input-pill">
+              <option>SF</option><option>REJ</option><option>S0</option><option>RSTO</option><option>SH</option>
+            </select>
+          </div>
+
+          <!-- src_bytes -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">src_bytes</label>
+            <div class="relative">
+              <input id="f_src_bytes" type="number" value="181" class="input-pill pr-14"/>
+              <span class="absolute right-5 top-1/2 -translate-y-1/2 text-[9px] font-mono text-slate-400">BYTES</span>
+            </div>
+          </div>
+          <!-- dst_bytes -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_bytes</label>
+            <div class="relative">
+              <input id="f_dst_bytes" type="number" value="5450" class="input-pill pr-14"/>
+              <span class="absolute right-5 top-1/2 -translate-y-1/2 text-[9px] font-mono text-slate-400">BYTES</span>
+            </div>
+          </div>
+          <!-- duration -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">duration</label>
+            <div class="relative">
+              <input id="f_duration" type="number" value="0" class="input-pill pr-12"/>
+              <span class="absolute right-5 top-1/2 -translate-y-1/2 text-[9px] font-mono text-slate-400">SEC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connection Counts -->
+        <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">count</label>
+            <input id="f_count" type="number" value="8" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">srv_count</label>
+            <input id="f_srv_count" type="number" value="8" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_count</label>
+            <input id="f_dst_host_count" type="number" value="9" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_srv_count</label>
+            <input id="f_dst_host_srv_count" type="number" value="9" class="input-pill"/>
+          </div>
+        </div>
+
+        <!-- Rate Fields -->
+        <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">same_srv_rate</label>
+            <input id="f_same_srv_rate" type="number" step="0.01" value="1.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">diff_srv_rate</label>
+            <input id="f_diff_srv_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_serror_rate</label>
+            <input id="f_dst_serror" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">srv_diff_host_rate</label>
+            <input id="f_srv_diff_host" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_rerror_rate</label>
+            <input id="f_dst_rerror" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Host Operations ── -->
+      <section class="glass-card rounded-2xl p-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="section-tag"></span>
+          <h2 class="text-lg font-bold" style="font-family:'Plus Jakarta Sans'">Host Operations &amp; Local Access</h2>
+          <span class="ml-auto px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 border border-slate-100">CH_MOD_01</span>
+        </div>
+
+        <!-- Toggle controls -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          <!-- logged_in toggle -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">logged_in</label>
+            <div class="toggle-group flex items-center gap-1.5 h-12 bg-surface-low rounded-full px-2">
+              <button type="button" data-val="1" class="active-toggle flex-1 h-9 rounded-full text-xs font-bold transition-all">YES</button>
+              <button type="button" data-val="0" class="flex-1 h-9 rounded-full text-xs font-bold text-slate-500 hover:bg-white transition-all">NO</button>
+            </div>
+            <input type="hidden" id="f_logged_in" value="1"/>
+          </div>
+          <!-- is_guest_login -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">is_guest_login</label>
+            <label class="flex items-center cursor-pointer h-12 bg-surface-low rounded-full px-5 justify-between">
+              <span class="text-xs font-bold text-slate-500">Guest</span>
+              <div class="relative">
+                <input type="checkbox" id="f_guest_login" class="sr-only peer" value="0" onchange="this.value=this.checked?1:0"/>
+                <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:bg-lime peer-focus:ring-2 peer-focus:ring-lime transition-all"></div>
+                <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all peer-checked:translate-x-5 duration-300"></div>
+              </div>
+            </label>
+          </div>
+          <!-- root_shell -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">root_shell</label>
+            <label class="flex items-center cursor-pointer h-12 bg-surface-low rounded-full px-5 justify-between">
+              <span class="text-xs font-bold text-slate-500">Active</span>
+              <div class="relative">
+                <input type="checkbox" id="f_root_shell" class="sr-only peer" value="0" onchange="this.value=this.checked?1:0"/>
+                <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:bg-lime peer-focus:ring-2 peer-focus:ring-lime transition-all"></div>
+                <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all peer-checked:translate-x-5 duration-300"></div>
+              </div>
+            </label>
+          </div>
+          <!-- su_attempted -->
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">su_attempted</label>
+            <div class="toggle-group flex items-center gap-1.5 h-12 bg-surface-low rounded-full px-2">
+              <button type="button" data-val="1" class="flex-1 h-9 rounded-full text-xs font-bold text-slate-500 hover:bg-white transition-all">YES</button>
+              <button type="button" data-val="0" class="active-toggle flex-1 h-9 rounded-full text-xs font-bold transition-all">NO</button>
+            </div>
+            <input type="hidden" id="f_su_attempted" value="0"/>
+          </div>
+        </div>
+
+        <!-- Numeric inputs -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_failed_logins</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_failed_logins" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_file_creations</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_file_creations" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_access_files</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_access_files" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_shells</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_num_shells" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Additional Host Metrics -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_compromised</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_num_compromised" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_root</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_num_root" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">hot</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn stepper-dec"><span class="material-symbols-outlined text-base">remove</span></button>
+              <input class="stepper-input" type="number" id="f_hot" value="0"/>
+              <button type="button" class="stepper-btn stepper-inc"><span class="material-symbols-outlined text-base">add</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Advanced Packet & Error Rates ── -->
+      <section class="glass-card rounded-2xl p-8 mt-8">
+        <div class="flex items-center gap-3 mb-8">
+          <span class="section-tag"></span>
+          <h2 class="text-lg font-bold" style="font-family:'Plus Jakarta Sans'">Advanced Packet &amp; Error Rates</h2>
+        </div>
+        
+        <!-- Packet specific & rare flags -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6 mb-8">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">land</label>
+            <input id="f_land" type="number" value="0" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">wrong_fragment</label>
+            <input id="f_wrong_fragment" type="number" value="0" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">urgent</label>
+            <input id="f_urgent" type="number" value="0" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">num_outbound_cmds</label>
+            <input id="f_num_outbound_cmds" type="number" value="0" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">is_host_login</label>
+            <input id="f_is_host_login" type="number" value="0" class="input-pill"/>
+          </div>
+        </div>
+
+        <!-- Extra Rates -->
+        <div class="mt-8 pt-8 border-t border-slate-100 grid grid-cols-2 md:grid-cols-5 gap-6">
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">serror_rate</label>
+            <input id="f_serror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">srv_serror_rate</label>
+            <input id="f_srv_serror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">rerror_rate</label>
+            <input id="f_rerror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">srv_rerror_rate</label>
+            <input id="f_srv_rerror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_same_srv</label>
+            <input id="f_dst_host_same_srv_rate" type="number" step="0.01" value="1.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_diff_srv</label>
+            <input id="f_dst_host_diff_srv_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_same_src</label>
+            <input id="f_dst_host_same_src_port_rate" type="number" step="0.01" value="0.11" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_srv_diff</label>
+            <input id="f_dst_host_srv_diff_host_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_srv_serror</label>
+            <input id="f_dst_host_srv_serror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+          <div class="space-y-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">dst_host_srv_rerror</label>
+            <input id="f_dst_host_srv_rerror_rate" type="number" step="0.01" value="0.00" class="input-pill"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-4">
+        <button type="submit" id="predict-btn"
+          class="flex items-center gap-3 px-10 py-4 rounded-full font-bold text-sm tracking-wide shadow-lg transition-all hover:opacity-90 active:scale-95"
+          style="background:#000;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.15)">
+          <span class="material-symbols-outlined fill text-base">bolt</span>
+          Predict Activity
+        </button>
+        <button type="button" id="reset-btn"
+          class="px-10 py-4 rounded-full font-bold text-sm tracking-wide border-2 border-slate-100 text-slate-400 hover:bg-slate-50 transition-all">
+          Reset Inputs
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Right: Prediction Engine Sidebar (4-col) -->
+  <div class="col-span-12 lg:col-span-4 space-y-6">
+
+    <!-- Prediction Engine Card -->
+    <div class="glass-card rounded-2xl p-8 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 rounded-bl-full opacity-10" style="background:#cafd00;filter:blur(40px)"></div>
+      <div class="flex items-center gap-2 mb-8">
+        <div class="w-2 h-2 rounded-full" style="background:#cafd00"></div>
+        <h3 class="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">Prediction Engine</h3>
+      </div>
+      <div class="space-y-8">
+        <div>
+          <p class="text-[10px] uppercase font-bold text-slate-400 mb-1">Status</p>
+          <p id="pred-status" class="text-3xl font-bold" style="font-family:'Plus Jakarta Sans'">Pending</p>
+        </div>
+        <div>
+          <div class="flex justify-between items-end mb-2">
+            <p class="text-[10px] uppercase font-bold text-slate-400">Anomaly Score</p>
+            <p id="pred-score" class="text-base font-bold text-slate-300" style="font-family:'Plus Jakarta Sans'">0.00%</p>
+          </div>
+          <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="pred-bar" class="h-full rounded-full transition-all duration-1000" style="width:0%;background:#cafd00"></div>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase font-bold text-slate-400">Threat Severity</p>
+          <div class="sev-item flex items-center justify-between p-3 rounded-xl border border-slate-100 transition-all opacity-40" data-sev="low">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Low</span>
+            <div class="w-2.5 h-2.5 rounded-full" style="background:#cafd00"></div>
+          </div>
+          <div class="sev-item flex items-center justify-between p-3 rounded-xl border border-slate-100 transition-all opacity-40" data-sev="medium">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Medium</span>
+            <div class="w-2.5 h-2.5 rounded-full bg-orange-300"></div>
+          </div>
+          <div class="sev-item flex items-center justify-between p-3 rounded-xl border border-slate-100 transition-all opacity-40" data-sev="high">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">High</span>
+            <div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+          </div>
+          <div class="sev-item flex items-center justify-between p-3 rounded-xl border border-slate-100 transition-all opacity-40" data-sev="critical">
+            <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Critical</span>
+            <div class="w-2.5 h-2.5 rounded-full bg-red-700"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Latency Tracer -->
+    <div class="rounded-2xl p-6 bg-slate-50">
+      <div class="flex justify-between items-end mb-5">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Latency Tracer</span>
+        <span class="text-sm font-bold" style="font-family:'Plus Jakarta Sans'">14ms</span>
+      </div>
+      <div class="h-20 w-full flex items-end gap-1.5 px-2">
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:20%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:45%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:30%"></div>
+        <div class="flex-1 rounded-full" style="background:#cafd00;height:80%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:50%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:35%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:60%"></div>
+        <div class="flex-1 rounded-full" style="background:#e0e3e4;height:25%"></div>
+      </div>
+    </div>
+
+    <!-- Simulation Guide -->
+    <div class="glass-card rounded-2xl p-6">
+      <h4 class="font-bold text-sm mb-4" style="font-family:'Plus Jakarta Sans'">Simulation Guide</h4>
+      <ul class="space-y-4">
+        <li class="flex gap-3">
+          <span class="material-symbols-outlined fill text-base" style="color:#4e6300">verified_user</span>
+          <p class="text-xs text-slate-500 leading-relaxed">Ensure <span class="font-bold text-slate-700">logged_in</span> is YES for standard user behavior simulation.</p>
+        </li>
+        <li class="flex gap-3">
+          <span class="material-symbols-outlined fill text-base text-red-500">warning</span>
+          <p class="text-xs text-slate-500 leading-relaxed">Unusual spikes in <span class="font-bold text-slate-700">src_bytes</span> paired with high <span class="font-bold text-slate-700">diff_srv_rate</span> typically trigger anomaly flags.</p>
+        </li>
+        <li class="flex gap-3">
+          <span class="material-symbols-outlined fill text-base" style="color:#cafd00">bolt</span>
+          <p class="text-xs text-slate-500 leading-relaxed">Set <span class="font-bold text-slate-700">flag</span> to REJ/S0 to simulate connection rejection anomalies.</p>
+        </li>
+      </ul>
+    </div>
+
+    <!-- System Status Bar -->
+    <div class="flex items-center gap-2 py-3 px-4">
+      <div class="w-2 h-2 rounded-full animate-pulse" style="background:#cafd00"></div>
+      <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">System Live Synchronization Active</span>
+    </div>
+  </div>
+</div>

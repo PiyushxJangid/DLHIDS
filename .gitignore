@@ -1,0 +1,26 @@
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python internal files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Project-specific auto-generated directories
+datasets/
+artifacts/
+saved_models/
+results/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Design/Stitch folders
+stitch_screens/
+download_stitch_screens.sh

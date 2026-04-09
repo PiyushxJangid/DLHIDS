@@ -1,0 +1,271 @@
+<!-- ═══════════════ MODEL METRICS PAGE ═══════════════ -->
+<div class="space-y-8">
+
+  <!-- Header -->
+  <div class="flex justify-between items-center">
+    <div>
+      <h1 class="text-3xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">Model Metrics</h1>
+      <p class="text-slate-400 text-sm font-medium mt-1">Performance Diagnostics &amp; Deep Learning Insights</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex items-center bg-white px-4 py-2 rounded-full border border-slate-100 shadow-sm gap-2">
+        <span class="material-symbols-outlined text-slate-400 text-base">calendar_today</span>
+        <span class="text-sm font-semibold">Latest Evaluation</span>
+        <span class="material-symbols-outlined text-slate-400 text-xs">expand_more</span>
+      </div>
+      <div class="flex items-center bg-white px-4 py-2 rounded-full border border-slate-100 shadow-sm gap-2">
+        <span class="text-sm font-semibold">Weekly</span>
+        <div class="w-6 h-6 bg-black rounded-full flex items-center justify-center">
+          <span class="material-symbols-outlined text-white" style="font-size:14px">arrow_forward</span>
+        </div>
+      </div>
+      <div class="w-10 h-10 bg-black rounded-full flex items-center justify-center text-white">
+        <span class="material-symbols-outlined">menu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Stats Row ── -->
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+    <!-- Precision -->
+    <div class="glass-card p-6 rounded-2xl">
+      <div class="flex justify-between items-start mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Precision</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(202,253,0,0.2)">↗ 0.4%</span>
+      </div>
+      <div class="flex items-baseline gap-1">
+        <h2 id="metric-precision" class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">0.9820</h2>
+        <span class="text-xs font-semibold text-slate-400">AM</span>
+      </div>
+      <div class="mt-5 h-1.5 w-full bg-slate-100 rounded-full">
+        <div class="h-full rounded-full" style="width:98.2%;background:#cafd00"></div>
+      </div>
+    </div>
+
+    <!-- Recall -->
+    <div class="glass-card p-6 rounded-2xl">
+      <div class="flex justify-between items-start mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recall</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background:rgba(202,253,0,0.2)">↗ 1.2%</span>
+      </div>
+      <div class="flex items-baseline gap-1">
+        <h2 id="metric-recall" class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">0.9750</h2>
+        <span class="text-xs font-semibold text-slate-400">F</span>
+      </div>
+      <div class="mt-5 h-1.5 w-full bg-slate-100 rounded-full">
+        <div class="h-full rounded-full" style="width:97.5%;background:#cafd00"></div>
+      </div>
+    </div>
+
+    <!-- F1 Score -->
+    <div class="glass-card p-6 rounded-2xl bg-blue-50/50">
+      <div class="flex justify-between items-start mb-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">F1 Score</span>
+        <span class="text-[10px] font-bold text-blue-600">± 0.2% week</span>
+      </div>
+      <div class="flex items-baseline gap-1">
+        <h2 id="metric-f1" class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">0.9780</h2>
+        <span class="text-xs font-semibold text-slate-400">avg</span>
+      </div>
+      <p class="text-[10px] mt-4 text-blue-600/70 font-semibold uppercase tracking-tighter">Peak Stability Reached</p>
+    </div>
+
+    <!-- AUC-ROC -->
+    <div class="glass-card p-6 rounded-2xl relative overflow-hidden" style="background:rgba(202,253,0,0.1)">
+      <div class="relative z-10">
+        <div class="flex justify-between items-start mb-4">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-700">AUC-ROC</span>
+          <div class="w-5 h-5 rounded-full flex items-center justify-center" style="background:#cafd00">
+            <span class="material-symbols-outlined" style="font-size:12px">add</span>
+          </div>
+        </div>
+        <h2 id="metric-accuracy" class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">0.9940</h2>
+        <p class="text-[10px] mt-5 font-bold uppercase tracking-tighter text-slate-500">Optimal Performance Range</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Charts Row ── -->
+  <div class="grid grid-cols-12 gap-8">
+
+    <!-- Confusion Matrix (7-col) -->
+    <div class="col-span-12 lg:col-span-7 glass-card p-8 rounded-2xl">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h3 class="text-xl font-bold" style="font-family:'Plus Jakarta Sans'">Confusion Matrix</h3>
+          <p class="text-xs text-slate-400 font-medium">Class Distribution Density</p>
+        </div>
+        <div class="flex gap-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm" style="background:rgba(202,253,0,0.35)"></span>
+            <span class="text-[10px] font-bold uppercase">Low</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-sm" style="background:#cafd00"></span>
+            <span class="text-[10px] font-bold uppercase">High</span>
+          </div>
+        </div>
+      </div>
+      <!-- Matrix Grid -->
+      <div class="grid gap-2 text-center" style="grid-template-columns: auto repeat(4, 1fr)">
+        <!-- Header row -->
+        <div class="h-10"></div>
+        <div class="h-10 flex items-end justify-center pb-2 text-[10px] font-bold uppercase text-slate-400">Normal</div>
+        <div class="h-10 flex items-end justify-center pb-2 text-[10px] font-bold uppercase text-slate-400">DoS</div>
+        <div class="h-10 flex items-end justify-center pb-2 text-[10px] font-bold uppercase text-slate-400">R2L</div>
+        <div class="h-10 flex items-end justify-center pb-2 text-[10px] font-bold uppercase text-slate-400">Probe</div>
+        <!-- Normal row -->
+        <div class="h-16 flex items-center justify-end pr-3 text-[10px] font-bold uppercase text-slate-400">Normal</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-lg font-black" style="background:#cafd00">9,842</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.12)">12</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.05)">4</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.2)">45</div>
+        <!-- DoS row -->
+        <div class="h-16 flex items-center justify-end pr-3 text-[10px] font-bold uppercase text-slate-400">DoS</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.1)">21</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-lg font-black" style="background:#cafd00">1,240</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.03)">0</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.08)">8</div>
+        <!-- R2L row -->
+        <div class="h-16 flex items-center justify-end pr-3 text-[10px] font-bold uppercase text-slate-400">R2L</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.05)">6</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.03)">3</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-lg font-black" style="background:#cafd00">412</div>
+        <div class="h-16 rounded-xl flex items-center justify-center text-sm font-semibold text-slate-500" style="background:rgba(202,253,0,0.06)">9</div>
+      </div>
+      <div class="mt-6 flex gap-2">
+        <button class="px-4 py-2 rounded-full text-xs font-bold shadow-sm" style="background:#cafd00">Validation Set (n=12,450)</button>
+        <button class="px-4 py-2 rounded-full text-xs font-bold bg-white border border-slate-100">Analytics Hub</button>
+      </div>
+    </div>
+
+    <!-- ROC Curve (5-col) -->
+    <div class="col-span-12 lg:col-span-5 glass-card p-8 rounded-2xl flex flex-col">
+      <div class="mb-6">
+        <h3 class="text-xl font-bold" style="font-family:'Plus Jakarta Sans'">ROC Curve</h3>
+        <p class="text-xs text-slate-400 font-medium">Model Sensitivity Analysis</p>
+      </div>
+      <!-- SVG chart -->
+      <div class="flex-1 relative border-l border-b border-slate-200 min-h-[200px] mb-10"
+           style="background:repeating-linear-gradient(90deg,rgba(0,0,0,0.02),rgba(0,0,0,0.02) 1px,transparent 1px,transparent 40px)">
+        <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" style="overflow:visible">
+          <line x1="0" y1="100" x2="100" y2="0" stroke="#e5e7eb" stroke-dasharray="2,2" stroke-width="1"/>
+          <path d="M 0 100 Q 2 10, 100 0" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="8" cy="15" r="3.5" fill="#000"/>
+          <!-- Lime shading under curve -->
+          <path d="M 0 100 Q 2 10, 100 0 L 100 100 Z" fill="rgba(202,253,0,0.15)"/>
+        </svg>
+        <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[9px] font-bold uppercase tracking-widest text-slate-400">False Positive Rate</div>
+        <div class="absolute -left-10 top-1/2 -rotate-90 -translate-y-1/2 text-[9px] font-bold uppercase tracking-widest text-slate-400">True Positive Rate</div>
+      </div>
+      <!-- Threshold slider -->
+      <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+        <div class="flex justify-between items-center text-[10px] font-bold uppercase tracking-widest mb-3">
+          <span>Threshold</span>
+          <span style="color:#4e6300">0.85 Optimized</span>
+        </div>
+        <div class="relative h-2 bg-slate-200 rounded-full">
+          <div class="absolute h-full rounded-full" style="width:85%;background:#000"></div>
+          <div class="absolute -top-1 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-white shadow-md" style="left:85%;background:#cafd00"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Per-Class Performance Table ── -->
+  <div class="glass-card rounded-2xl overflow-hidden">
+    <div class="px-8 py-6 flex justify-between items-center border-b border-slate-100">
+      <h3 class="text-xl font-bold" style="font-family:'Plus Jakarta Sans'">Per-Class Performance</h3>
+      <div class="flex gap-2">
+        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase" style="background:rgba(202,253,0,0.2)">Live Validation</span>
+      </div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="bg-slate-50/60">
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Class Type</th>
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Precision</th>
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Recall</th>
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">F1-Score</th>
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Support</th>
+            <th class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 text-right">Reliability</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-50">
+          <tr class="hover:bg-lime/5 transition-colors">
+            <td class="px-8 py-5 font-bold">Normal Traffic</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.99</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.98</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.99</td>
+            <td class="px-8 py-5 text-xs text-slate-400">9,903</td>
+            <td class="px-8 py-5 text-right"><span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase" style="background:#cafd00">High</span></td>
+          </tr>
+          <tr class="hover:bg-lime/5 transition-colors">
+            <td class="px-8 py-5 font-bold">DoS Attacks</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.97</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.98</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.97</td>
+            <td class="px-8 py-5 text-xs text-slate-400">1,269</td>
+            <td class="px-8 py-5 text-right"><span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase" style="background:#cafd00">High</span></td>
+          </tr>
+          <tr class="hover:bg-lime/5 transition-colors">
+            <td class="px-8 py-5 font-bold">Remote to Local</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.89</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.91</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.90</td>
+            <td class="px-8 py-5 text-xs text-slate-400">455</td>
+            <td class="px-8 py-5 text-right"><span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-100 text-slate-500">Moderate</span></td>
+          </tr>
+          <tr class="hover:bg-lime/5 transition-colors">
+            <td class="px-8 py-5 font-bold">Probe / Scan</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.94</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.93</td>
+            <td class="px-8 py-5 text-sm font-semibold">0.93</td>
+            <td class="px-8 py-5 text-xs text-slate-400">823</td>
+            <td class="px-8 py-5 text-right"><span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase" style="background:#cafd00">High</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating right metadata panel (overlaid on desktop via absolute) -->
+<div class="hidden xl:block fixed right-8 top-24 w-64 space-y-4" style="z-index:50">
+  <div class="glass-card p-6 rounded-2xl space-y-6">
+    <h4 class="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">Metadata Insights</h4>
+    <div class="space-y-5">
+      <div>
+        <p class="text-[9px] text-slate-400 uppercase font-bold tracking-widest mb-1 opacity-50">Model Engine</p>
+        <p class="text-sm font-bold">ResNet-HIDS v4.2</p>
+      </div>
+      <div>
+        <p class="text-[9px] text-slate-400 uppercase font-bold tracking-widest mb-1 opacity-50">Epochs</p>
+        <p class="text-sm font-bold">120 <span class="text-[10px] px-1 rounded ml-1" style="color:#cafd00;background:#000">Early Stop</span></p>
+      </div>
+      <div>
+        <p class="text-[9px] text-slate-400 uppercase font-bold tracking-widest mb-1 opacity-50">Last Update</p>
+        <p class="text-sm font-bold" id="metrics-last-update">—</p>
+      </div>
+    </div>
+    <div class="mt-4 space-y-3">
+      <div class="p-4 rounded-2xl bg-black text-white">
+        <p class="text-[10px] font-bold uppercase opacity-60 mb-1">System Health</p>
+        <div class="flex items-center justify-between">
+          <span class="text-lg font-bold">99.8%</span>
+          <div class="w-2 h-2 rounded-full animate-pulse" style="background:#cafd00"></div>
+        </div>
+      </div>
+      <button class="w-full py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest border border-slate-100 hover:bg-lime transition-all">Download Report</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Set last update timestamp
+  const el = document.getElementById('metrics-last-update');
+  if (el) el.textContent = new Date().toLocaleString('en-US', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+</script>

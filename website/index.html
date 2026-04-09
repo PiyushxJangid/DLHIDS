@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DL-HIDS Dashboard</title>
+  <meta name="description" content="Deep Learning Host Intrusion Detection System — System Analytics Dashboard"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "lime":        "#cafd00",
+            "lime-dim":    "#beee00",
+            "lime-dark":   "#4e6300",
+            "lime-on":     "#3a4a00",
+            "bg":          "#f5f6f7",
+            "surface":     "#ffffff",
+            "surface-low": "#eff1f2",
+            "surface-mid": "#e6e8ea",
+            "surface-hi":  "#e0e3e4",
+            "on-surf":     "#2c2f30",
+            "on-surf-v":   "#595c5d",
+            "outline":     "#757778",
+            "outline-v":   "#abadae",
+            "error":       "#b02500",
+            "error-c":     "#f95630",
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            body:     ["Inter", "sans-serif"],
+            display:  ["Space Grotesk", "sans-serif"],
+          },
+          borderRadius: {
+            DEFAULT: "1rem",
+            lg:  "2rem",
+            xl:  "3rem",
+            full:"9999px",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Base ── */
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f5f6f7;
+      color: #2c2f30;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 350, 'GRAD' 0, 'opsz' 24;
+    }
+    .fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+    /* ── Glass ── */
+    .glass {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+
+    /* ── Sidebar ── */
+    #sidebar {
+      position: fixed;
+      left: 1rem; top: 1rem; bottom: 1rem;
+      width: 5rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 40px rgba(44,47,48,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 0;
+      z-index: 100;
+      gap: 0;
+    }
+    .nav-btn {
+      width: 3rem; height: 3rem;
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      color: #757778;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: transparent;
+      border: none;
+      margin: 0.35rem 0;
+    }
+    .nav-btn:hover { color: #4e6300; background: rgba(202,253,0,0.12); transform: scale(1.08); }
+    .nav-btn.active {
+      background: #cafd00;
+      color: #3a4a00;
+      box-shadow: 0 6px 16px rgba(202,253,0,0.35);
+      transform: scale(1.05);
+    }
+
+    /* ── Top bar ── */
+    #topbar {
+      position: fixed;
+      top: 1rem; left: 7rem; right: 1.5rem;
+      height: 4rem;
+      border-radius: 9999px;
+      background: rgba(245,246,247,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 90;
+      box-shadow: 0 4px 16px rgba(44,47,48,0.04);
+    }
+
+    /* ── Content ── */
+    #content {
+      position: fixed;
+      top: 6.5rem; left: 7rem; right: 1.5rem; bottom: 1rem;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+    }
+    #content::-webkit-scrollbar { width: 4px; }
+    #content::-webkit-scrollbar-thumb { background: #e0e3e4; border-radius: 10px; }
+
+    /* ── Page transition ── */
+    .page-enter { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Bar chart bars ── */
+    .bar { transition: height 0.8s cubic-bezier(.4,0,.2,1); }
+    .bar:hover { filter: brightness(0.88); }
+
+    /* ── Pulse dot ── */
+    @keyframes pulse-ring { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.8);opacity:0} }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: #cafd00;
+      animation: pulse-ring 1.5s ease-out infinite;
+    }
+
+    /* ── Severity badge colours ── */
+    .badge-normal  { background:#f1f5f9; color:#475569; }
+    .badge-low     { background:#d1fae5; color:#065f46; }
+    .badge-medium  { background:#fef3c7; color:#92400e; }
+    .badge-high    { background:#fee2e2; color:#b91c1c; }
+    .badge-critical{ background:#fecaca; color:#7f1d1d; }
+
+    /* ── Input pill ── */
+    .input-pill {
+      background: #e6e8ea;
+      border: none;
+      border-radius: 9999px;
+      padding: 0 1.25rem;
+      height: 3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      width: 100%;
+      transition: box-shadow 0.2s;
+    }
+    .input-pill:focus { outline: none; box-shadow: 0 0 0 2px #cafd00; }
+    select.input-pill { appearance: none; cursor: pointer; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    /* ── Stepper ── */
+    .stepper {
+      display: flex; align-items: center;
+      background: #e6e8ea; border-radius: 9999px;
+      height: 3rem; padding: 0.25rem;
+    }
+    .stepper-btn {
+      width: 2.2rem; height: 2.2rem;
+      background: white; border-radius: 9999px;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: #595c5d;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      transition: all 0.15s;
+    }
+    .stepper-btn:hover { color: #2c2f30; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .stepper-input {
+      flex: 1; text-align: center; background: transparent; border: none;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem;
+    }
+    .stepper-input:focus { outline: none; }
+  </style>
+</head>
+
+<body class="bg-bg">
+
+  <!-- ── Sidebar Rail ── -->
+  <nav id="sidebar">
+    <!-- Logo -->
+    <div class="w-10 h-10 rounded-full flex items-center justify-center mb-8"
+         style="background:#cafd00">
+      <span class="material-symbols-outlined fill text-sm font-bold" style="color:#3a4a00">security</span>
+    </div>
+
+    <!-- Nav items -->
+    <button class="nav-btn active" data-page="dashboard" title="Dashboard" onclick="navigate('dashboard')">
+      <span class="material-symbols-outlined">grid_view</span>
+    </button>
+    <button class="nav-btn" data-page="activity" title="Activity Input" onclick="navigate('activity')">
+      <span class="material-symbols-outlined">data_object</span>
+    </button>
+    <button class="nav-btn" data-page="monitoring" title="Live Monitoring" onclick="navigate('monitoring')">
+      <span class="material-symbols-outlined">inventory_2</span>
+    </button>
+    <button class="nav-btn" data-page="metrics" title="Model Metrics" onclick="navigate('metrics')">
+      <span class="material-symbols-outlined">query_stats</span>
+    </button>
+
+    <!-- Bottom -->
+    <div class="mt-auto flex flex-col items-center gap-3">
+      <button class="nav-btn" title="Settings">
+        <span class="material-symbols-outlined">settings</span>
+      </button>
+      <button class="nav-btn" title="Help">
+        <span class="material-symbols-outlined">help</span>
+      </button>
+      <div class="w-9 h-9 rounded-full bg-slate-900 flex items-center justify-center">
+        <span class="material-symbols-outlined text-white text-sm">person</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Top Bar ── -->
+  <div id="topbar">
+    <div class="flex items-center gap-8">
+      <h1 id="topbar-title" class="text-base font-extrabold tracking-tight" style="font-family:'Plus Jakarta Sans'">
+        DL-HIDS
+      </h1>
+      <nav class="hidden md:flex gap-2 text-sm font-medium" style="font-family:'Plus Jakarta Sans'">
+        <span id="nav-overview"  class="px-4 py-1.5 rounded-full cursor-pointer transition-all text-slate-500 hover:text-slate-900 hover:bg-white/60" onclick="navigate('dashboard')">Overview</span>
+        <span id="nav-realtime" class="px-4 py-1.5 rounded-full cursor-pointer transition-all font-bold" style="color:#4e6300;border-bottom:2px solid #cafd00" onclick="navigate('monitoring')">Real-time</span>
+        <span id="nav-history"  class="px-4 py-1.5 rounded-full cursor-pointer transition-all text-slate-500 hover:text-slate-900 hover:bg-white/60" onclick="navigate('metrics')">Metrics</span>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <!-- Search -->
+      <div class="flex items-center gap-2 rounded-full px-4 py-2 text-sm bg-surface-hi w-52">
+        <span class="material-symbols-outlined text-outline-v text-base">search</span>
+        <input type="text" placeholder="Search system..." class="bg-transparent border-none focus:outline-none text-sm w-full placeholder:text-outline-v"/>
+      </div>
+      <!-- System status indicator -->
+      <div class="flex items-center gap-2 px-3 py-1.5 rounded-full" style="background:rgba(202,253,0,0.15)">
+        <span class="relative flex w-2 h-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style="background:#cafd00"></span>
+          <span class="relative inline-flex rounded-full w-2 h-2" style="background:#cafd00"></span>
+        </span>
+        <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#4e6300">Live</span>
+      </div>
+      <button class="nav-btn" title="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+      </button>
+      <button class="nav-btn" id="theme-toggle" title="Toggle dark mode" onclick="toggleTheme()">
+        <span class="material-symbols-outlined">dark_mode</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Main Content ── -->
+  <main id="content"></main>
+
+  <!-- ── Floating Action Button ── -->
+  <button onclick="navigate('activity')"
+    class="fixed bottom-8 right-8 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-50 transition-all hover:scale-110 active:scale-95"
+    style="background:#cafd00;color:#3a4a00;box-shadow:0 8px 24px rgba(202,253,0,0.4)"
+    title="New Prediction">
+    <span class="material-symbols-outlined fill">add</span>
+  </button>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

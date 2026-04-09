@@ -1,0 +1,211 @@
+<!-- ═══════════════ DASHBOARD PAGE ═══════════════ -->
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex justify-between items-start">
+    <div>
+      <div class="flex items-center gap-2 mb-1">
+        <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded" style="background:#000;color:#cafd00">DL-HIDS</span>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">System Observer v1.0</span>
+      </div>
+      <h1 class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">Dashboard</h1>
+      <p class="text-slate-400 text-sm font-medium">Deep Learning Host Intrusion Detection System</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="flex items-center bg-white border border-slate-100 rounded-full px-4 py-2 gap-2 shadow-sm">
+        <span class="material-symbols-outlined text-slate-400 text-base">calendar_month</span>
+        <span class="text-sm font-semibold text-slate-700" id="live-clock">—</span>
+      </div>
+      <button onclick="navigate('monitoring')" class="flex items-center rounded-full px-5 py-2.5 gap-2 shadow-xl text-sm font-bold" style="background:#000;color:#fff">
+        <span>Real-time</span>
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-12 gap-6">
+
+    <!-- Analytics Hero (8-col) -->
+    <div class="col-span-12 lg:col-span-8 glass-card rounded-2xl p-8 shadow-sm">
+      <div class="flex justify-between items-start mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-3 h-3 rounded-sm" style="background:#cafd00"></div>
+          <h3 class="font-bold text-lg">System Analytics</h3>
+        </div>
+        <div class="flex gap-2">
+          <button class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase" style="background:#cafd00">System</button>
+          <button class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase bg-slate-100 text-slate-500">Network</button>
+          <button class="px-4 py-1.5 rounded-full text-[11px] font-bold uppercase bg-slate-100 text-slate-500">Security</button>
+        </div>
+      </div>
+      <!-- Big Numbers -->
+      <div class="flex items-end gap-12 mb-8">
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Detection Score</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">09.45</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1" style="background:#cafd00">
+              <span class="material-symbols-outlined text-[11px]">trending_up</span> 30min
+            </span>
+          </div>
+        </div>
+        <div>
+          <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Avg Accuracy</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-5xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">98.57%</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1" style="background:#cafd00">
+              <span class="material-symbols-outlined text-[11px]">trending_up</span> 12h
+            </span>
+          </div>
+        </div>
+      </div>
+      <!-- Bar Chart -->
+      <div id="analytics-bars" class="flex items-end justify-between gap-1.5 h-40">
+        <div class="bar flex-1 rounded-t-lg transition-all" style="background:#f1f5f9" data-h="40"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="35"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="50"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="65"></div>
+        <div class="bar flex-1 rounded-t-lg relative" style="background:#cafd00" data-h="88">
+          <div class="absolute -top-9 left-1/2 -translate-x-1/2 bg-black text-white text-[10px] font-bold px-2 py-1 rounded whitespace-nowrap">3.62% peak</div>
+          <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-3 h-3 bg-white rounded-full border-2 border-black"></div>
+        </div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="70"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="55"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="45"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="62"></div>
+        <div class="bar flex-1 rounded-t-lg" style="background:#f1f5f9" data-h="80"></div>
+      </div>
+      <div class="flex justify-between mt-3 text-[10px] font-bold text-slate-300 uppercase tracking-widest">
+        <span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Oct</span>
+      </div>
+    </div>
+
+    <!-- Right Stats Column (4-col) -->
+    <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+
+      <!-- Model Status -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm">
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-2">Model Status</p>
+        <div class="flex items-center justify-between">
+          <span class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans'">97.5%</span>
+          <div class="text-right">
+            <span class="block text-[10px] font-bold text-slate-400 uppercase mb-1">±0.2% from last wk</span>
+            <div class="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width:80%;background:#cafd00"></div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 mt-4">
+          <span class="relative flex w-2 h-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-60" style="background:#cafd00"></span>
+            <span class="relative inline-flex rounded-full w-2 h-2" style="background:#cafd00"></span>
+          </span>
+          <span class="text-[10px] font-bold uppercase tracking-widest" style="color:#4e6300">Engine Active</span>
+        </div>
+      </div>
+
+      <!-- Anomalies Detected -->
+      <div class="rounded-2xl p-6 shadow-sm" style="background:#d7f4ff">
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#2c5b6e">Anomalies Detected</p>
+        <div class="flex items-center justify-between">
+          <span class="text-4xl font-black tracking-tight" style="font-family:'Plus Jakarta Sans';color:#14323f">89 <span class="text-lg font-medium">pts</span></span>
+          <div class="text-right">
+            <span class="block text-[10px] font-bold uppercase mb-1" style="color:#2c5b6e">Nominal Range</span>
+            <span class="material-symbols-outlined fill" style="color:#2c5b6e">check_circle</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Syscalls & Alerts -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm flex-1">
+        <div class="flex justify-between items-start mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 rounded-full border border-black" style="background:#cafd00"></div>
+            <span class="text-xs font-bold uppercase">Critical</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-4 h-4 rounded-full bg-black"></div>
+            <span class="text-xs font-bold uppercase">Info</span>
+          </div>
+        </div>
+        <span class="text-4xl font-black" style="font-family:'Plus Jakarta Sans'">19,365</span>
+        <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Total System Calls</p>
+        <div class="grid grid-cols-2 gap-4 border-t border-slate-100 mt-5 pt-5">
+          <div>
+            <span class="text-3xl font-black" style="font-family:'Plus Jakarta Sans'">265</span>
+            <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Alerts</p>
+          </div>
+          <div class="text-right">
+            <span class="text-3xl font-black" style="font-family:'Plus Jakarta Sans'">8</span>
+            <p class="text-[10px] font-bold text-slate-400 uppercase mt-1">Mitigated</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Threat Insight (4-col) -->
+    <div class="col-span-12 lg:col-span-4 rounded-2xl p-8 relative overflow-hidden flex flex-col justify-between min-h-[280px]" style="background:#cafd00">
+      <div class="relative z-10">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-bold uppercase tracking-widest text-black">Live Threat Insight</span>
+          <span class="text-[10px] font-black border border-black/20 px-2 py-0.5 rounded">↑ 278%</span>
+        </div>
+        <h4 class="text-5xl font-black tracking-tighter mb-2 text-black" style="font-family:'Plus Jakarta Sans'">10.57</h4>
+        <p class="text-black/60 text-xs font-bold uppercase leading-tight">Network Volatility<br/>Anomaly Score Profile</p>
+      </div>
+      <div class="absolute right-[-30px] bottom-[-20px] opacity-20">
+        <span class="material-symbols-outlined fill" style="font-size:180px;color:#000">shield_person</span>
+      </div>
+      <!-- Threat bar chart -->
+      <div id="threat-bars" class="relative z-10 flex gap-1.5 mt-auto items-end h-20">
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="30"></div>
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="50"></div>
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="40"></div>
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="65"></div>
+        <div class="bar w-2.5 rounded-full bg-black" data-h="100"></div>
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="55"></div>
+        <div class="bar w-2.5 rounded-full" style="background:rgba(0,0,0,0.12)" data-h="40"></div>
+      </div>
+    </div>
+
+    <!-- Live Activity Log (8-col) -->
+    <div class="col-span-12 lg:col-span-8 glass-card rounded-2xl p-8 shadow-sm">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="font-bold text-lg">Live Activity Log</h3>
+        <button onclick="navigate('monitoring')" class="text-[10px] font-bold text-slate-400 hover:text-black uppercase border-b-2 border-slate-100 transition-all">View All →</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-[10px] font-bold text-slate-300 uppercase tracking-[0.18em] border-b border-slate-50">
+              <th class="pb-4 px-3">Timestamp</th>
+              <th class="pb-4 px-3">Activity Type</th>
+              <th class="pb-4 px-3">Score</th>
+              <th class="pb-4 px-3">Severity</th>
+              <th class="pb-4 px-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="activity-log-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer Stats -->
+  <div class="flex flex-wrap gap-12 items-center justify-between border-t border-slate-100 pt-6 opacity-60">
+    <div class="flex gap-12">
+      <div><p class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">Active Nodes</p><span class="text-xl font-black" style="font-family:'Plus Jakarta Sans'">4,812</span></div>
+      <div><p class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">Threats Mitigated</p><span class="text-xl font-black" style="font-family:'Plus Jakarta Sans'">142</span></div>
+      <div><p class="text-[9px] font-bold uppercase tracking-widest text-slate-400 mb-1">Uptime</p><span class="text-xl font-black" style="font-family:'Plus Jakarta Sans'">99.98%</span></div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="bg-white px-5 py-2 rounded-full border border-slate-100 text-[10px] font-bold uppercase tracking-[0.2em] shadow-sm">HIDS ENGINE 1.0.4-STABLE</span>
+      <div class="w-9 h-9 flex items-center justify-center rounded-full bg-slate-100">
+        <span class="material-symbols-outlined text-sm">fingerprint</span>
+      </div>
+    </div>
+  </div>
+
+</div>
